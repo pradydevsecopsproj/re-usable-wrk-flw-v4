@@ -53,10 +53,10 @@ on:
         required: true
         type: string
 
-      sonar_host_url:
-        description: "SonarQube server URL"
-        required: true
-        type: string  
+      # sonar_host_url:
+      #   description: "SonarQube server URL"
+      #   required: true
+      #   type: string  
 
     secrets:
       AWS_ROLE_ARN:
