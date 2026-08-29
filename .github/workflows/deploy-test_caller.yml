@@ -35,6 +35,9 @@ jobs:
       tfvars_file: "../environments/test/test.tfvars"
       run_apply: ${{ github.event_name == 'push' }}
       trivy_exit_code: "1"
+      sonar_project_key: "terraform-infrastructure"
+      sonar_host_url: ${{ vars.SONAR_HOST_URL }}
 
     secrets:
       AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
