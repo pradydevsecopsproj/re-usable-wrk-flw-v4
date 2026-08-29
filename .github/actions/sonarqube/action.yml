@@ -1,0 +1,67 @@
+name: "SonarQube Analysis"
+
+description: >
+  Run SonarQube analysis and wait for the configured
+  SonarQube Quality Gate result.
+
+inputs:
+
+  working_directory:
+    description: "Directory containing the Terraform project"
+    required: true
+    default: "./Infra-repo/root"
+
+  sonar_project_key:
+    description: "SonarQube project key"
+    required: true
+
+  sonar_host_url:
+    description: "SonarQube server URL"
+    required: true
+
+  sonar_token:
+    description: "SonarQube authentication token"
+    required: true
+
+  quality_gate_wait:
+    description: "Wait for SonarQube Quality Gate result"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+
+  steps:
+
+    # ------------------------------------------------------------
+    # SonarQube Scanner
+    # ------------------------------------------------------------
+
+    - name: SonarQube Scan
+      uses: SonarSource/sonarqube-scan-action@v6
+      env:
+        SONAR_TOKEN: ${{ inputs.sonar_token }}
+        SONAR_HOST_URL: ${{ inputs.sonar_host_url }}
+      with:
+        projectBaseDir: ${{ inputs.working_directory }}
+        args: >
+          -Dsonar.projectKey=${{ inputs.sonar_project_key }}
+          -Dsonar.qualitygate.wait=${{ inputs.quality_gate_wait }}
+
+    # ------------------------------------------------------------
+    # Quality Gate
+    # ------------------------------------------------------------
+
+    - name: SonarQube Quality Gate
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        echo "SonarQube analysis completed."
+        echo "Quality Gate result is enforced through:"
+        echo "sonar.qualitygate.wait=${{ inputs.quality_gate_wait }}"
+
+        if [[ "${{ inputs.quality_gate_wait }}" != "true" ]]; then
+          echo "::warning::SonarQube Quality Gate waiting is disabled."
+          echo "::warning::The workflow will not fail based on the Quality Gate."
+        fi
