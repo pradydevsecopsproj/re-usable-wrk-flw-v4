@@ -65,9 +65,9 @@ on:
       SONAR_TOKEN:
         description: "SonarQube authentication token"
         required: true
-      # SONAR_HOST_URL:
-      #   description: "SonarQube server URL"
-      #   required: true  
+      SONAR_HOST_URL:
+        description: "SonarQube server URL"
+        required: true  
 
 # =====================================================================
 # GLOBAL ENVIRONMENT VARIABLES
@@ -256,8 +256,8 @@ jobs:
         with:
           working_directory: ${{ inputs.working_directory }}
           sonar_project_key: ${{ inputs.sonar_project_key }}
-          sonar_host_url: ${{ inputs.sonar_host_url }}
-          #sonar_host_url: ${{ secrets.SONAR_HOST_URL }}
+          #sonar_host_url: ${{ inputs.sonar_host_url }}
+          sonar_host_url: ${{ secrets.SONAR_HOST_URL }}
           sonar_token: ${{ secrets.SONAR_TOKEN }}
           quality_gate_wait: "true"    
 
